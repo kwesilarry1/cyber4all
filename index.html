@@ -60,6 +60,10 @@ a { color: var(--accent); }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
 .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 500; }
 section { padding-block: 84px; }
+.tag { display: inline-block; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; background: var(--accent-soft); color: var(--accent); border-radius: 99px; padding: 4px 12px; font-weight: 500; }
+.kinds { display: flex; flex-wrap: wrap; gap: 8px; }
+.start { display: grid; gap: 18px; justify-items: start; padding-block: 8px; }
+.start h3 { font-size: clamp(28px, 4.4vw, 42px); font-weight: 800; }
 .tint { background: var(--surface); border-block: 1px solid var(--line); }
 .section-head { display: grid; gap: 12px; max-width: 660px; margin-bottom: 40px; }
 .section-head h2 { font-size: clamp(30px, 4.6vw, 46px); font-weight: 800; }
@@ -133,15 +137,6 @@ nav a.cta:hover { filter: brightness(1.08); }
 .note { margin-top: 16px; font-size: 14px; color: var(--muted); }
 
 /* quiz picker */
-.qtabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
-.qtab { font: inherit; text-align: left; color: var(--fg); background: var(--surface); border: 2px solid var(--line); border-radius: 18px; padding: 18px; cursor: pointer; display: grid; gap: 6px; align-content: start; transition: border-color 0.12s, transform 0.12s; }
-.qtab:hover { border-color: var(--accent); transform: translateY(-2px); }
-.qtab[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
-.qtab .ico { width: 38px; height: 38px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin-bottom: 4px; }
-.qtab[aria-selected="true"] .ico { background: var(--accent); color: var(--accent-fg); }
-.qtab b { font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
-.qtab span { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
-.qtab small { font-family: var(--font-mono); font-size: 12px; color: var(--accent); margin-top: 4px; }
 
 /* quiz panel */
 .quiz-shell { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: clamp(18px, 3.4vw, 36px); display: grid; gap: 22px; box-shadow: var(--shadow); }
@@ -242,7 +237,6 @@ footer span { color: #B8C7BE; }
 @media (max-width: 900px) {
   .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .about-grid, .checks { grid-template-columns: minmax(0, 1fr); }
-  .qtabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .partner-card { grid-template-columns: minmax(0, 1fr); }
   .stats .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat:nth-child(3) { border-left: 0; padding-left: 0; }
@@ -253,10 +247,9 @@ footer span { color: #B8C7BE; }
 }
 @media (max-width: 520px) {
   .choices.two { grid-template-columns: minmax(0, 1fr); }
-  .qtabs { grid-template-columns: minmax(0, 1fr); }
   .site-head .wrap { flex-direction: column; align-items: stretch; gap: 4px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .qtab, .bar > div { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .bar > div { transition: none; } }
 </style>
 <style>body{margin:0}</style>
 </head>
@@ -272,7 +265,7 @@ footer span { color: #B8C7BE; }
       <ul>
         <li><a href="#about">About</a></li>
         <li><a href="#programme">Programme</a></li>
-        <li><a href="#quiz">Quizzes</a></li>
+        <li><a href="#quiz">Phishing test</a></li>
         <li><a href="#partner">Partner</a></li>
         <li><a href="#team">Team</a></li>
         <li><a href="#contact" class="cta">Contact</a></li>
@@ -287,14 +280,14 @@ footer span { color: #B8C7BE; }
       <div>
         <p class="eyebrow">Cyber4All × GRA Takoradi Branch</p>
         <h1>Spot the scam <em>before</em> you tap.</h1>
-        <p class="lead">CyberShield is a free cybersecurity awareness event by Cyber4All, run with the Ghana Revenue Authority, Takoradi Branch. Learn how phishing works, then test yourself with four interactive quizzes.</p>
+        <p class="lead">CyberShield is a free cybersecurity awareness event by Cyber4All, run with the Ghana Revenue Authority, Takoradi Branch. Learn how phishing works, then test yourself with one mixed phishing test.</p>
         <div class="facts">
           <span>December 2026</span>
           <span>With GRA Takoradi Branch</span>
           <span>Free to attend</span>
         </div>
         <div class="actions">
-          <a class="btn" href="#quiz">Try the quizzes</a>
+          <a class="btn" href="#quiz">Take the phishing test</a>
           <a class="btn ghost" href="#programme">See the programme</a>
         </div>
       </div>
@@ -310,7 +303,7 @@ footer span { color: #B8C7BE; }
 
   <div class="stats">
     <div class="wrap">
-      <div class="stat"><b>4</b><span>quizzes to play</span></div>
+      <div class="stat"><b>10</b><span>mixed questions per round</span></div>
       <div class="stat"><b>42</b><span>real-world style scenarios</span></div>
       <div class="stat"><b>5 min</b><span>for a quick round</span></div>
       <div class="stat"><b>0</b><span>sign-ups needed</span></div>
@@ -328,7 +321,7 @@ footer span { color: #B8C7BE; }
         <article>
           <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18l-3-2-3 2-3-2-3 2-4-2V3Z"/><path d="M8 8h8M8 12h5"/></svg></div>
           <h3>Taxpayers and tax staff</h3>
-          <p>Fake refund notices and TIN suspension texts borrow the name of revenue authorities. With GRA Takoradi Branch as our partner, tax-related scams get special attention in the quizzes.</p>
+          <p>Fake refund notices and TIN suspension texts borrow the name of revenue authorities. With GRA Takoradi Branch as our partner, tax-related scams get special attention in the test.</p>
         </article>
         <article>
           <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
@@ -360,10 +353,9 @@ footer span { color: #B8C7BE; }
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Phishing test</p>
-        <h2>Four ways to test yourself.</h2>
-        <p>Pick a quiz. Some messages are scams and some are genuine. After every answer you see exactly which details gave it away. Nothing you do here is sent anywhere, and your best scores stay on your own device.</p>
+        <h2>One test, four kinds of question.</h2>
+        <p>Each round mixes messages, links, red flags and real-life situations, picked at random. Some are scams and some are genuine. After every answer you see exactly which details gave it away. Nothing you do here is sent anywhere, and your best score stays on your own device.</p>
       </div>
-      <div class="qtabs" id="qtabs" role="tablist" aria-label="Choose a quiz"></div>
       <div class="quiz-shell" id="quiz-root" aria-live="polite"></div>
     </div>
   </section>
@@ -404,7 +396,7 @@ footer span { color: #B8C7BE; }
         <div class="partner-main">
           <span class="badge">Event partner</span>
           <h3>Ghana Revenue Authority, Takoradi Branch</h3>
-          <p>The Takoradi branch of the Ghana Revenue Authority has accepted to partner with Cyber4All on CyberShield. Scams that use a tax authority’s name, such as fake refunds and TIN suspension texts, are a core part of the quizzes and the programme.</p>
+          <p>The Takoradi branch of the Ghana Revenue Authority has accepted to partner with Cyber4All on CyberShield. Scams that use a tax authority’s name, such as fake refunds and TIN suspension texts, are a core part of the test and the programme.</p>
         </div>
         <div class="partner-side">
           <h4>What this means for you</h4>
@@ -458,13 +450,13 @@ var CONFIG = {
 var PROGRAMME = [
   ["09:00", "Welcome and opening", "Introductions, why phishing matters in Ghana, and what attendees will leave with."],
   ["09:30", "How phishing targets businesses and taxpayers", "A walk through real scam patterns: refund notices, boss impersonation and fake invoices."],
-  ["10:30", "Live demo: spot the fake", "The audience plays the quizzes on this site and votes on each message together."],
+  ["10:30", "Live demo: spot the fake", "The audience takes the phishing test on this site and votes on each question together."],
   ["11:15", "Protecting customer and taxpayer data", "Safe handling of personal data, reporting fraud and responding to an incident."],
   ["12:15", "Workshop: passwords, MFA and mobile money", "Hands-on setup of a password manager, two-step login and safer mobile money habits."]
 ];
 var TEAM = [
   ["Appiah Bismark", "Group leader", "Outreach to companies, sponsorship, submissions and the presentation.", "https://www.linkedin.com/in/appiahbismark/"],
-  ["Ocran Andrews", "Technical and media lead", "Website, phishing quizzes, photos, video and LinkedIn content.", ""]
+  ["Ocran Andrews", "Technical and media lead", "Website, phishing test, photos, video and LinkedIn content.", ""]
 ];
 
 /* ---------- Quiz 1 data: phishing or legitimate ---------- */
@@ -650,69 +642,8 @@ var root = document.getElementById("quiz-root");
   });
 })();
 
-/* ---------- Shared result screen ---------- */
-function showResult(cfg, n, total, review, retry) {
-  var r = rate(n, total);
-  var best = store.get("cs_best_" + cfg.id);
-  if (!best || n / total > best.n / best.total) store.set("cs_best_" + cfg.id, { n: n, total: total });
-  refreshTiles();
-  var html = '<div class="result"><p class="eyebrow">Your result · ' + cfg.name + '</p><div class="score">' + n + '<small> / ' + total + '</small></div><h3 style="font-size:30px;font-weight:800">' + r[0] + '</h3><p style="color:var(--muted);max-width:56ch">' + r[1] + '</p>';
-  html += '<ul class="review">' + review.map(function (x) {
-    return '<li><span class="mark ' + (x.ok ? 'y' : 'n') + '">' + (x.ok ? '\u2713' : '\u2717') + '</span><span><b>' + x.title + '</b>' + (x.note ? '<em>' + x.note + '</em>' : '') + '</span></li>';
-  }).join("") + '</ul>';
-  html += '<div class="actions" style="margin-top:0"><button class="btn" id="again" type="button">Play again</button><button class="btn ghost" id="share" type="button">Copy my score</button></div></div>';
-  root.innerHTML = html;
-  document.getElementById("again").addEventListener("click", function () { retry(); root.scrollIntoView({ block: "start" }); });
-  var sh = document.getElementById("share");
-  sh.addEventListener("click", function () {
-    var txt = "I scored " + n + "/" + total + " on the CyberShield \u201c" + cfg.name + "\u201d quiz by Cyber4All. Can you beat me?";
-    var done = function () { sh.textContent = "Copied"; };
-    try { navigator.clipboard.writeText(txt).then(done, function () { sh.textContent = txt; }); } catch (e) { sh.textContent = txt; }
-  });
-  root.scrollIntoView({ block: "start" });
-}
-
-/* ---------- Choice-quiz engine (quizzes 1, 3 and 4) ---------- */
-function runChoice(cfg) {
-  var items = cfg.getItems(), i = 0, ans = [];
-  function score() { var n = 0; ans.forEach(function (a) { if (a && a.correct) n++; }); return n; }
-  function draw(answered) {
-    var q = items[i], opts = cfg.opts(q), a = ans[i];
-    var h = meter(cfg.unit, i, items.length, score()) + '<p class="prompt">' + cfg.prompt + '</p>' + cfg.view(q);
-    h += '<div class="choices ' + (opts.length === 2 ? 'two' : 'stack') + '">' + opts.map(function (o, k) {
-      var cls = 'choice' + (answered && a.idx === k ? ' picked' : '') + (answered && o.correct ? ' isright' : '');
-      return '<button class="' + cls + '" data-k="' + k + '" type="button"' + (answered ? ' disabled' : '') + '>' + o.label + (o.sub ? '<small>' + o.sub + '</small>' : '') + '</button>';
-    }).join("") + '</div>';
-    if (answered) {
-      var right = a.correct, picked = opts[a.idx];
-      h += '<div class="feedback ' + (right ? 'right' : 'wrong') + '" id="fb" tabindex="-1"><h3>' + (right ? 'Correct. ' : 'Not quite. ') + cfg.verdict(q) + '</h3>' +
-        (!right && picked.note ? '<p class="lesson">' + picked.note + '</p>' : '') +
-        '<p style="font-size:14px;font-weight:600">' + cfg.listTitle(q) + '</p><ul>' + q.flags.map(function (f) { return '<li>' + f + '</li>'; }).join("") + '</ul>' +
-        (q.lesson ? '<p class="lesson"><b>Takeaway:</b> ' + q.lesson + '</p>' : '') +
-        '<div><button class="btn" id="next" type="button">' + (i === items.length - 1 ? 'See my score' : 'Next') + '</button></div></div>';
-    }
-    root.innerHTML = h;
-    if (answered) {
-      var msg = document.getElementById("msg");
-      if (msg) {
-        msg.classList.add("revealed");
-        if (q.urlflag) { var ub = msg.querySelector(".urlbar"); ub.innerHTML = ub.innerHTML.replace(esc(q.url), '<span style="background:var(--danger-bg);color:var(--danger);font-weight:600;border-radius:4px;padding:0 2px">' + esc(q.url) + '</span>'); }
-      }
-      document.getElementById("next").focus();
-    }
-    root.querySelectorAll(".choice").forEach(function (b) {
-      b.addEventListener("click", function () { var k = +b.getAttribute("data-k"); ans[i] = { idx: k, correct: opts[k].correct }; draw(true); });
-    });
-    var nx = document.getElementById("next");
-    if (nx) nx.addEventListener("click", function () { i++; if (i >= items.length) finish(); else draw(false); });
-  }
-  function finish() {
-    showResult(cfg, score(), items.length, items.map(function (q, k) { return { ok: ans[k].correct, title: q.title, note: cfg.reviewNote(q) }; }), function () { runChoice(cfg); });
-  }
-  draw(false);
-}
-
-/* ---------- Quiz 1: phish or legit ---------- */
+/* ---------- One mixed phishing test ---------- */
+function fmt(n) { return String(Math.round(n * 10) / 10); }
 function messageHTML(q) {
   if (q.t === "web") {
     return '<div class="msg" id="msg"><div class="urlbar"><svg class="lock" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1Zm2 0h6V8a3 3 0 0 0-6 0v2Z" fill="currentColor"/></svg>' + esc(q.url) + '</div><div class="msg-body">' + q.body + '</div></div>';
@@ -721,143 +652,173 @@ function messageHTML(q) {
   var head = q.head.map(function (h, k) { var parts = h.split(": "); return parts.length > 1 && k < 2 && q.t === "email" ? '<div><b>' + esc(parts[0]) + ':</b> ' + esc(parts.slice(1).join(": ")) + '</div>' : '<div>' + esc(h) + '</div>'; }).join("");
   return '<div class="' + cls + '" id="msg"><div class="msg-head">' + head + '</div><div class="msg-body">' + q.body + '</div></div>';
 }
-function startPhish() {
-  runChoice({
-    id: "phish", name: "Phish or legit?", unit: "Message",
-    getItems: function () {
-      var p = shuffle(BANK.filter(function (x) { return x.phish; })).slice(0, 6);
-      var l = shuffle(BANK.filter(function (x) { return !x.phish; })).slice(0, 4);
-      return shuffle(p.concat(l));
-    },
-    prompt: "Is this message phishing or legitimate?",
-    view: messageHTML,
+function scoreFlags(segs, sel) {
+  var found = 0, wrong = 0, n = 0, k = 0;
+  segs.forEach(function (s) {
+    if (typeof s === "string") return;
+    var key = k++;
+    if (s.f) n++;
+    if (sel[key] && s.f) found++;
+    if (sel[key] && !s.f) wrong++;
+  });
+  return { found: found, wrong: wrong, n: n, pts: Math.max(0, found - wrong) / n };
+}
+var KIND_LABEL = { msg: "Message", link: "Link", action: "Situation", flags: "Red flags" };
+var KIND_PLURAL = { msg: "Messages", link: "Links", action: "Situations", flags: "Red flags" };
+var KINDS = {
+  msg: {
+    prompt: "Is this message phishing or legitimate?", view: messageHTML,
     opts: function (q) { return [{ label: "Phishing", sub: "Looks like a scam", correct: q.phish }, { label: "Legitimate", sub: "Looks genuine", correct: !q.phish }]; },
     verdict: function (q) { return "This one is " + (q.phish ? "phishing." : "legitimate."); },
     listTitle: function (q) { return q.phish ? "What gave it away" : "Why it is safe"; },
-    reviewNote: function (q) { return (q.phish ? "Phishing. " : "Legitimate. ") + q.lesson; }
-  });
-}
-
-/* ---------- Quiz 3: check the link ---------- */
-function startLinks() {
-  runChoice({
-    id: "links", name: "Check the link", unit: "Link",
-    getItems: function () { return shuffle(LINKS); },
+    note: function (q) { return (q.phish ? "Phishing. " : "Legitimate. ") + q.lesson; }
+  },
+  link: {
     prompt: "Would you trust this address?",
-    view: function (q) { return '<div class="urlbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.700l1-1"/></svg><span>' + esc(q.url) + '</span></div>'; },
+    view: function (q) { return '<div class="urlbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg><span>' + esc(q.url) + '</span></div>'; },
     opts: function (q) { return [{ label: "Trust it", sub: "Looks like the real thing", correct: q.safe }, { label: "Don\u2019t trust it", sub: "Looks fake or risky", correct: !q.safe }]; },
     verdict: function (q) { return q.safe ? "This address is genuine." : "This address is not safe."; },
     listTitle: function (q) { return q.safe ? "Why it passes" : "What gives it away"; },
-    reviewNote: function (q) { return (q.safe ? "Genuine. " : "Fake. ") + q.flags[0]; }
-  });
-}
-
-/* ---------- Quiz 4: what would you do ---------- */
-function startActions() {
-  runChoice({
-    id: "action", name: "What would you do?", unit: "Scenario",
-    getItems: function () {
-      return shuffle(ACTIONS).map(function (a) {
-        return { title: a.title, text: a.text, flags: a.flags, lesson: a.lesson, opts: shuffle(a.opts.map(function (o) { return { label: o[0], correct: o[1], note: o[2] }; })) };
-      });
-    },
+    note: function (q) { return (q.safe ? "Genuine. " : "Fake. ") + q.flags[0]; }
+  },
+  action: {
     prompt: "What is the best thing to do?",
     view: function (q) { return '<div class="scene">' + esc(q.text) + '</div>'; },
     opts: function (q) { return q.opts; },
     verdict: function (q) { var c = q.opts.filter(function (o) { return o.correct; })[0]; return "Best choice: " + c.label.charAt(0).toLowerCase() + c.label.slice(1) + "."; },
     listTitle: function () { return "Why it matters"; },
-    reviewNote: function (q) { return q.lesson; }
+    note: function (q) { return q.lesson; }
+  }
+};
+
+/* 10 questions per round: 4 messages, 2 links, 2 situations, 2 red-flag messages, in random order */
+function buildRound() {
+  var items = [];
+  shuffle(BANK.filter(function (x) { return x.phish; })).slice(0, 3).concat(shuffle(BANK.filter(function (x) { return !x.phish; })).slice(0, 1))
+    .forEach(function (q) { items.push({ kind: "msg", q: q }); });
+  shuffle(LINKS).slice(0, 2).forEach(function (q) { items.push({ kind: "link", q: q }); });
+  shuffle(ACTIONS).slice(0, 2).forEach(function (a) {
+    items.push({ kind: "action", q: { title: a.title, text: a.text, flags: a.flags, lesson: a.lesson, opts: shuffle(a.opts.map(function (o) { return { label: o[0], correct: o[1], note: o[2] }; })) } });
   });
+  shuffle(FLAGS).slice(0, 2).forEach(function (q) { items.push({ kind: "flags", q: q }); });
+  return shuffle(items);
 }
 
-/* ---------- Quiz 2: tap the red flags ---------- */
-function startFlags() {
-  var cfg = { id: "flags", name: "Spot the red flags" };
-  var i = 0, sel = {}, checked = false, tot = { found: 0, flags: 0, wrong: 0 }, rows = [];
-  function render() {
-    var r = FLAGS[i], k = 0;
-    var flagsN = r.segs.filter(function (s) { return s.f; }).length;
-    var body = r.segs.map(function (s) {
-      if (typeof s === "string") return esc(s).replace(/\n/g, "<br>");
-      var key = k++;
-      var cls = "seg";
-      if (checked) {
-        cls += " locked " + (sel[key] ? (s.f ? "hit" : "wrong") : (s.f ? "miss" : ""));
-      } else if (sel[key]) cls += " sel";
-      return '<span class="' + cls + '" role="button" tabindex="0" aria-pressed="' + (!!sel[key]) + '" data-k="' + key + '">' + esc(s.t) + '</span>';
-    }).join("");
-    var h = meter("Message", i, FLAGS.length, tot.found) + '<p class="prompt">Tap every part that looks suspicious.</p><p class="hint">There are ' + flagsN + ' red flags in this ' + r.head.toLowerCase() + '. Tapping a harmless part counts as a wrong tap.</p>';
-    h += '<div class="msg"><div class="msg-head">' + esc(r.head) + ' · ' + esc(r.title) + '</div><div class="flagtext">' + body + '</div></div>';
-    if (!checked) {
-      h += '<div><button class="btn" id="check" type="button">Check my answers</button></div>';
+function showStart() {
+  root.onclick = null; root.onkeydown = null;
+  var b = store.get("cs_best_mixed");
+  root.innerHTML = '<div class="start"><p class="eyebrow">Ready?</p><h3>10 questions, picked at random</h3>' +
+    '<p style="color:var(--muted);max-width:58ch">Every round mixes four kinds of question, drawn from a pool of 42 scenarios, so no two rounds are the same. After each answer you see what gave the scam away.</p>' +
+    '<div class="kinds"><span class="tag">Phishing or legitimate</span><span class="tag">Check the link</span><span class="tag">Tap the red flags</span><span class="tag">What would you do</span></div>' +
+    (b ? '<p style="font-family:var(--font-mono);font-size:13px;color:var(--muted)">Your best on this device: ' + fmt(b.n) + ' / ' + b.total + '</p>' : '') +
+    '<button class="btn" id="go" type="button">Start the test</button></div>';
+  document.getElementById("go").addEventListener("click", run);
+}
+
+function run() {
+  var items = buildRound(), i = 0, pts = [], res = [], st = fresh();
+  function fresh() { return { done: false, idx: null, sel: {} }; }
+  function total() { return pts.reduce(function (a, b) { return a + b; }, 0); }
+
+  function draw() {
+    var it = items[i], q = it.q, h = meter("Question", i, items.length, fmt(total()));
+    h += '<div><span class="tag">' + KIND_LABEL[it.kind] + '</span></div>';
+    if (it.kind === "flags") {
+      var k = 0, flagsN = scoreFlags(q.segs, {}).n;
+      var body = q.segs.map(function (s) {
+        if (typeof s === "string") return esc(s).replace(/\n/g, "<br>");
+        var key = k++, cls = "seg";
+        if (st.done) cls += " locked " + (st.sel[key] ? (s.f ? "hit" : "wrong") : (s.f ? "miss" : ""));
+        else if (st.sel[key]) cls += " sel";
+        return '<span class="' + cls + '" role="button" tabindex="0" aria-pressed="' + (!!st.sel[key]) + '" data-k="' + key + '">' + esc(s.t) + '</span>';
+      }).join("");
+      h += '<p class="prompt">Tap every part that looks suspicious.</p><p class="hint">There are ' + flagsN + ' red flags in this ' + q.head.toLowerCase() + '. Tapping a harmless part counts against you.</p>';
+      h += '<div class="msg"><div class="msg-head">' + esc(q.head) + ' · ' + esc(q.title) + '</div><div class="flagtext">' + body + '</div></div>';
+      if (!st.done) {
+        h += '<div><button class="btn" id="check" type="button">Check my answers</button></div>';
+      } else {
+        var r = res[i], kk = 0, notes = [];
+        q.segs.forEach(function (s) { if (typeof s === "string") return; var key = kk++; if (s.f) notes.push('<li><b>' + esc(s.t) + '</b> ' + (st.sel[key] ? '\u2713 ' : '(missed) ') + esc(s.why) + '</li>'); });
+        h += '<div class="feedback ' + (pts[i] === 1 ? 'right' : 'wrong') + '" id="fb" tabindex="-1"><h3>You found ' + r.found + ' of ' + r.n + (r.wrong ? ', with ' + r.wrong + ' wrong tap' + (r.wrong > 1 ? 's' : '') : '') + '.</h3><ul>' + notes.join("") + '</ul><div><button class="btn" id="next" type="button">' + (i === items.length - 1 ? 'See my score' : 'Next') + '</button></div></div>';
+      }
     } else {
-      var found = 0, wrong = 0, kk = 0, notes = [];
-      r.segs.forEach(function (s) { if (typeof s === "string") return; var key = kk++; if (sel[key] && s.f) found++; if (sel[key] && !s.f) wrong++; if (s.f) notes.push('<li><b>' + esc(s.t) + '</b> ' + (sel[key] ? '\u2713 ' : '(missed) ') + esc(s.why) + '</li>'); });
-      h += '<div class="feedback ' + (found === flagsN && !wrong ? 'right' : 'wrong') + '" id="fb" tabindex="-1"><h3>You found ' + found + ' of ' + flagsN + (wrong ? ', with ' + wrong + ' wrong tap' + (wrong > 1 ? 's' : '') : '') + '.</h3><ul>' + notes.join("") + '</ul>' +
-        '<div><button class="btn" id="next" type="button">' + (i === FLAGS.length - 1 ? 'See my score' : 'Next message') + '</button></div></div>';
+      var kd = KINDS[it.kind], opts = kd.opts(q);
+      h += '<p class="prompt">' + kd.prompt + '</p>' + kd.view(q);
+      h += '<div class="choices ' + (opts.length === 2 ? 'two' : 'stack') + '">' + opts.map(function (o, n) {
+        var cls = 'choice' + (st.done && st.idx === n ? ' picked' : '') + (st.done && o.correct ? ' isright' : '');
+        return '<button class="' + cls + '" data-k="' + n + '" type="button"' + (st.done ? ' disabled' : '') + '>' + o.label + (o.sub ? '<small>' + o.sub + '</small>' : '') + '</button>';
+      }).join("") + '</div>';
+      if (st.done) {
+        var right = pts[i] === 1, picked = opts[st.idx];
+        h += '<div class="feedback ' + (right ? 'right' : 'wrong') + '" id="fb" tabindex="-1"><h3>' + (right ? 'Correct. ' : 'Not quite. ') + kd.verdict(q) + '</h3>' +
+          (!right && picked.note ? '<p class="lesson">' + picked.note + '</p>' : '') +
+          '<p style="font-size:14px;font-weight:600">' + kd.listTitle(q) + '</p><ul>' + q.flags.map(function (f) { return '<li>' + f + '</li>'; }).join("") + '</ul>' +
+          (q.lesson ? '<p class="lesson"><b>Takeaway:</b> ' + q.lesson + '</p>' : '') +
+          '<div><button class="btn" id="next" type="button">' + (i === items.length - 1 ? 'See my score' : 'Next') + '</button></div></div>';
+      }
     }
     root.innerHTML = h;
-    if (checked) document.getElementById("next").focus();
+    if (st.done) {
+      var msg = document.getElementById("msg");
+      if (msg) {
+        msg.classList.add("revealed");
+        if (q.urlflag) { var ub = msg.querySelector(".urlbar"); ub.innerHTML = ub.innerHTML.replace(esc(q.url), '<span style="background:var(--danger-bg);color:var(--danger);font-weight:600;border-radius:4px;padding:0 2px">' + esc(q.url) + '</span>'); }
+      }
+      document.getElementById("next").focus();
+    }
+    root.querySelectorAll(".choice").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var n = +b.getAttribute("data-k");
+        st.idx = n; st.done = true; pts[i] = KINDS[it.kind].opts(q)[n].correct ? 1 : 0; draw();
+      });
+    });
     var c = document.getElementById("check");
     if (c) c.addEventListener("click", function () {
-      var found = 0, wrong = 0, kk = 0;
-      r.segs.forEach(function (s) { if (typeof s === "string") return; var key = kk++; if (sel[key] && s.f) found++; if (sel[key] && !s.f) wrong++; });
-      tot.found += found; tot.flags += flagsN; tot.wrong += wrong;
-      rows.push({ ok: found === flagsN && !wrong, title: r.title, note: "Found " + found + " of " + flagsN + (wrong ? ", " + wrong + " wrong tap" + (wrong > 1 ? "s" : "") : "") + "." });
-      checked = true; render();
+      var r = scoreFlags(q.segs, st.sel);
+      res[i] = r; pts[i] = r.pts; st.done = true; draw();
     });
     var nx = document.getElementById("next");
-    if (nx) nx.addEventListener("click", function () {
-      i++; sel = {}; checked = false;
-      if (i >= FLAGS.length) {
-        var net = Math.max(0, tot.found - tot.wrong);
-        showResult(cfg, net, tot.flags, rows, startFlags);
-      } else render();
-    });
+    if (nx) nx.addEventListener("click", function () { i++; st = fresh(); if (i >= items.length) finish(); else draw(); });
   }
+
   root.onclick = function (e) {
     var t = e.target.closest ? e.target.closest(".seg") : null;
-    if (!t || checked) return;
-    var key = t.getAttribute("data-k"); sel[key] = !sel[key];
-    t.classList.toggle("sel", !!sel[key]); t.setAttribute("aria-pressed", String(!!sel[key]));
+    if (!t || st.done) return;
+    var key = t.getAttribute("data-k"); st.sel[key] = !st.sel[key];
+    t.classList.toggle("sel", !!st.sel[key]); t.setAttribute("aria-pressed", String(!!st.sel[key]));
   };
   root.onkeydown = function (e) {
     if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("seg")) { e.preventDefault(); e.target.click(); }
   };
-  render();
-}
 
-/* ---------- Quiz picker ---------- */
-var ICONS = {
-  phish: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
-  flags: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></svg>',
-  links: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg>',
-  action: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H11l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.6.300-1 .8-1 1.500"/></svg>'
-};
-var QUIZZES = [
-  { id: "phish", title: "Phish or legit?", desc: "Emails, texts and web pages. Decide, then see the clues.", count: "10 per round, 20 in the pool", start: startPhish },
-  { id: "flags", title: "Spot the red flags", desc: "Tap the suspicious parts of a scam message.", count: "4 messages", start: startFlags },
-  { id: "links", title: "Check the link", desc: "Real website or lookalike? Judge the address.", count: "12 links", start: startLinks },
-  { id: "action", title: "What would you do?", desc: "Calls, chats and real-life situations.", count: "6 scenarios", start: startActions }
-];
-var current = "phish";
-function refreshTiles() {
-  document.getElementById("qtabs").innerHTML = QUIZZES.map(function (q) {
-    var b = store.get("cs_best_" + q.id);
-    return '<button class="qtab" role="tab" type="button" data-id="' + q.id + '" aria-selected="' + (q.id === current) + '"><span class="ico">' + ICONS[q.id] + '</span><b>' + q.title + '</b><span>' + q.desc + '</span><small>' + q.count + (b ? ' · Best ' + b.n + '/' + b.total : '') + '</small></button>';
-  }).join("");
+  function finish() {
+    root.onclick = null; root.onkeydown = null;
+    var n = total(), tot = items.length, r = rate(n, tot);
+    var best = store.get("cs_best_mixed");
+    if (!best || n / tot > best.n / best.total) store.set("cs_best_mixed", { n: n, total: tot });
+    var by = {};
+    items.forEach(function (it, k) { var b = by[it.kind] || (by[it.kind] = { n: 0, t: 0 }); b.n += pts[k]; b.t += 1; });
+    var html = '<div class="result"><p class="eyebrow">Your result</p><div class="score">' + fmt(n) + '<small> / ' + tot + '</small></div><h3 style="font-size:30px;font-weight:800">' + r[0] + '</h3><p style="color:var(--muted);max-width:56ch">' + r[1] + '</p>';
+    html += '<div class="kinds">' + ["msg", "link", "action", "flags"].filter(function (k) { return by[k]; }).map(function (k) { return '<span class="tag">' + KIND_PLURAL[k] + ' ' + fmt(by[k].n) + '/' + by[k].t + '</span>'; }).join("") + '</div>';
+    html += '<ul class="review">' + items.map(function (it, k) {
+      var ok = pts[k] === 1, part = pts[k] > 0 && pts[k] < 1;
+      var note = it.kind === "flags" ? "Found " + res[k].found + " of " + res[k].n + " red flags" + (res[k].wrong ? ", " + res[k].wrong + " wrong tap" + (res[k].wrong > 1 ? "s" : "") : "") + "." : KINDS[it.kind].note(it.q);
+      return '<li><span class="mark ' + (ok ? 'y' : 'n') + '">' + (ok ? '\u2713' : (part ? '\u25D0' : '\u2717')) + '</span><span><b>' + KIND_LABEL[it.kind] + ': ' + esc(it.q.title) + '</b><em>' + note + '</em></span></li>';
+    }).join("") + '</ul>';
+    html += '<div class="actions" style="margin-top:0"><button class="btn" id="again" type="button">New round</button><button class="btn ghost" id="share" type="button">Copy my score</button></div></div>';
+    root.innerHTML = html;
+    document.getElementById("again").addEventListener("click", function () { run(); root.scrollIntoView({ block: "start" }); });
+    var sh = document.getElementById("share");
+    sh.addEventListener("click", function () {
+      var txt = "I scored " + fmt(n) + "/" + tot + " on the CyberShield phishing test by Cyber4All. Can you beat me?";
+      var done = function () { sh.textContent = "Copied"; };
+      try { navigator.clipboard.writeText(txt).then(done, function () { sh.textContent = txt; }); } catch (e) { sh.textContent = txt; }
+    });
+    root.scrollIntoView({ block: "start" });
+  }
+  draw();
 }
-document.getElementById("qtabs").addEventListener("click", function (e) {
-  var t = e.target.closest ? e.target.closest(".qtab") : null;
-  if (!t) return;
-  current = t.getAttribute("data-id");
-  root.onclick = null; root.onkeydown = null;
-  refreshTiles();
-  QUIZZES.filter(function (q) { return q.id === current; })[0].start();
-  root.scrollIntoView({ block: "start", behavior: "smooth" });
-});
-refreshTiles();
-startPhish();
+showStart();
 </script>
 </body>
 </html>
