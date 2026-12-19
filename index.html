@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="CyberShield by Cyber4All: a student cybersecurity awareness event with the Ghana Revenue Authority, Takoradi Branch, and four free interactive phishing quizzes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 24'%3E%3Cpath d='M11 1 2 4.5v6.6c0 5.3 3.7 10.2 9 11.9 5.3-1.7 9-6.6 9-11.9V4.5L11 1Z' fill='%230A6B45'/%3E%3C/svg%3E">
+<title>CyberShield by Cyber4All</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky header with a Ghana-flag stripe, a dotted-grid hero with a phone showing a scam text, a stats strip, then alternating plain and tinted sections. The quiz section has four selectable quiz cards above one shared quiz panel. */
+:root {
+  --bg: #F3F6F1;
+  --surface: #FFFFFF;
+  --surface-2: #E9EEE8;
+  --fg: #0F1F1A;
+  --muted: #4A5B53;
+  --line: #D2DBD3;
+  --accent: #0A6B45;
+  --accent-fg: #FFFFFF;
+  --accent-soft: #DCEFE4;
+  --gold: #B88200;
+  --gold-bg: #F6E7B8;
+  --danger: #C23A2E;
+  --danger-bg: #F9DAD5;
+  --good: #11784A;
+  --good-bg: #D3EEDF;
+  --device: #1B2A24;
+  --shadow: 0 1px 2px rgba(15,31,26,.06), 0 10px 30px rgba(15,31,26,.08);
+  --flag-red: #CE1126; --flag-gold: #FCD116; --flag-green: #006B3F;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C1613; --surface: #13211C; --surface-2: #1A2B25; --fg: #E8EFEA; --muted: #A2B3AA;
+    --line: #28392F; --accent: #44C28D; --accent-fg: #06130E; --accent-soft: #163A2B; --gold: #E8B93C; --gold-bg: #3A3010;
+    --danger: #F27A6B; --danger-bg: #3F1D19; --good: #4FCB93; --good-bg: #123A29; --device: #3A4F44;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C1613; --surface: #13211C; --surface-2: #1A2B25; --fg: #E8EFEA; --muted: #A2B3AA;
+  --line: #28392F; --accent: #44C28D; --accent-fg: #06130E; --accent-soft: #163A2B; --gold: #E8B93C; --gold-bg: #3A3010;
+  --danger: #F27A6B; --danger-bg: #3F1D19; --good: #4FCB93; --good-bg: #123A29; --device: #3A4F44;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; text-wrap: balance; margin: 0; letter-spacing: -0.02em; }
+p { margin: 0; }
+a { color: var(--accent); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 500; }
+section { padding-block: 84px; }
+.tint { background: var(--surface); border-block: 1px solid var(--line); }
+.section-head { display: grid; gap: 12px; max-width: 660px; margin-bottom: 40px; }
+.section-head h2 { font-size: clamp(30px, 4.6vw, 46px); font-weight: 800; }
+.section-head p { color: var(--muted); font-size: 17px; }
+
+/* header */
+.site-head { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; background: var(--bg); border-bottom: 1px solid var(--line); }
+.stripe { height: 4px; background: linear-gradient(90deg, var(--flag-red) 0 33.33%, var(--flag-gold) 33.33% 66.66%, var(--flag-green) 66.66% 100%); }
+.site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 10px; }
+.brand { font-family: var(--font-display); font-weight: 800; font-size: 20px; color: var(--fg); text-decoration: none; letter-spacing: -0.02em; white-space: nowrap; display: flex; align-items: center; gap: 9px; }
+.brand small { font-family: var(--font-mono); font-weight: 400; font-size: 11px; letter-spacing: 0; color: var(--muted); padding-left: 9px; border-left: 1px solid var(--line); }
+nav { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+nav::-webkit-scrollbar { display: none; }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; align-items: center; }
+nav a { display: block; padding: 8px 12px; font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; border-radius: 8px; white-space: nowrap; }
+nav a:hover { color: var(--fg); background: var(--surface-2); }
+nav a.cta { background: var(--accent); color: var(--accent-fg); margin-left: 4px; }
+nav a.cta:hover { filter: brightness(1.08); }
+
+/* hero */
+.hero { position: relative; padding-block: 64px 80px; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(var(--line) 1.2px, transparent 1.2px); background-size: 24px 24px; -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 85%); mask-image: linear-gradient(180deg, #000 0%, transparent 85%); pointer-events: none; }
+.hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 56px; align-items: center; }
+.hero h1 { font-size: clamp(44px, 7.4vw, 88px); font-weight: 800; margin-block: 16px 22px; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.lead { font-size: 19px; color: var(--muted); max-width: 54ch; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.facts span { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 6px 14px; }
+.facts span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex: none; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.btn { font: inherit; font-weight: 600; font-size: 15px; padding: 13px 22px; border-radius: 12px; border: 1.5px solid var(--accent); background: var(--accent); color: var(--accent-fg); cursor: pointer; text-decoration: none; display: inline-block; transition: transform 0.12s, filter 0.12s; }
+.btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn.ghost:hover { background: var(--accent-soft); filter: none; }
+.phone { justify-self: center; width: min(100%, 340px); background: var(--surface); border: 9px solid var(--device); border-radius: 40px; padding: 18px 16px 20px; display: grid; gap: 12px; box-shadow: var(--shadow); position: relative; }
+.phone::before { content: ""; justify-self: center; width: 64px; height: 6px; border-radius: 99px; background: var(--device); margin-bottom: 2px; }
+.phone-top { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.phone-from { font-weight: 600; font-size: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { font-size: 12px; font-weight: 600; color: var(--danger); background: var(--danger-bg); border-radius: 99px; padding: 3px 10px; }
+.phone-q { font-family: var(--font-display); font-weight: 800; font-size: 24px; letter-spacing: -0.02em; }
+
+/* stats */
+.stats { background: var(--surface); border-block: 1px solid var(--line); }
+.stats .wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.stat { padding: 26px 20px; display: grid; gap: 2px; border-left: 1px solid var(--line); }
+.stat:first-child { border-left: 0; padding-left: 0; }
+.stat b { font-family: var(--font-display); font-size: 40px; font-weight: 800; line-height: 1; color: var(--accent); letter-spacing: -0.03em; }
+.stat span { font-size: 14px; color: var(--muted); }
+
+/* message mockups */
+.sms { background: var(--surface-2); border-radius: 18px 18px 18px 4px; padding: 14px 16px; font-size: 15px; max-width: 100%; overflow-wrap: anywhere; }
+.f, .ok { border-radius: 4px; padding: 0 2px; }
+.revealed .f { background: var(--danger-bg); color: var(--danger); box-shadow: 0 0 0 2px var(--danger-bg); font-weight: 600; }
+.revealed .ok { background: var(--good-bg); color: var(--good); box-shadow: 0 0 0 2px var(--good-bg); font-weight: 600; }
+.phone .f { background: var(--danger-bg); color: var(--danger); box-shadow: 0 0 0 2px var(--danger-bg); font-weight: 600; }
+
+/* about */
+.about-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.about-grid article { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; display: grid; gap: 10px; align-content: start; box-shadow: var(--shadow); }
+.about-grid .ico { width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
+.about-grid h3 { font-size: 22px; font-weight: 700; }
+.about-grid p { color: var(--muted); font-size: 15px; }
+
+/* programme */
+.prog { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.prog li { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 20px; padding: 20px 22px; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; align-items: start; }
+.prog time { font-family: var(--font-mono); font-size: 15px; font-weight: 500; color: var(--accent); background: var(--accent-soft); border-radius: 8px; padding: 4px 8px; text-align: center; }
+.prog h3 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+.prog p { color: var(--muted); font-size: 15px; }
+.note { margin-top: 16px; font-size: 14px; color: var(--muted); }
+
+/* quiz picker */
+.qtabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+.qtab { font: inherit; text-align: left; color: var(--fg); background: var(--surface); border: 2px solid var(--line); border-radius: 18px; padding: 18px; cursor: pointer; display: grid; gap: 6px; align-content: start; transition: border-color 0.12s, transform 0.12s; }
+.qtab:hover { border-color: var(--accent); transform: translateY(-2px); }
+.qtab[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.qtab .ico { width: 38px; height: 38px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin-bottom: 4px; }
+.qtab[aria-selected="true"] .ico { background: var(--accent); color: var(--accent-fg); }
+.qtab b { font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+.qtab span { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+.qtab small { font-family: var(--font-mono); font-size: 12px; color: var(--accent); margin-top: 4px; }
+
+/* quiz panel */
+.quiz-shell { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: clamp(18px, 3.4vw, 36px); display: grid; gap: 22px; box-shadow: var(--shadow); }
+.quiz-top { display: grid; gap: 10px; }
+.quiz-meta { display: flex; justify-content: space-between; gap: 12px; font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.bar { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.bar > div { height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.3s; }
+.prompt { font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
+.hint { color: var(--muted); font-size: 14.5px; margin-top: -12px; }
+.msg { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--bg); }
+.msg-head { background: var(--surface-2); padding: 12px 16px; display: grid; gap: 2px; font-family: var(--font-mono); font-size: 13px; overflow-wrap: anywhere; }
+.msg-head b { font-weight: 500; color: var(--muted); }
+.msg-body { padding: 18px 16px; font-size: 15.5px; display: grid; gap: 10px; overflow-wrap: anywhere; }
+.msg-body .fakebtn { justify-self: start; background: var(--accent); color: var(--accent-fg); padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 14px; }
+.msg.sms-type { background: transparent; border: 0; }
+.msg.sms-type .msg-head { background: transparent; padding-inline: 4px; }
+.urlbar { display: flex; align-items: center; gap: 8px; background: var(--surface-2); padding: 10px 14px; font-family: var(--font-mono); font-size: 13px; overflow-wrap: anywhere; }
+.urlbar .lock { flex: none; }
+.fakeform { display: grid; gap: 10px; max-width: 360px; }
+.fakefield { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 10px 12px; font-size: 14px; color: var(--muted); }
+.urlbox { display: flex; align-items: center; gap: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 20px 18px; font-family: var(--font-mono); font-size: clamp(14px, 2.6vw, 19px); overflow-wrap: anywhere; word-break: break-all; }
+.urlbox svg { flex: none; color: var(--muted); }
+.scene { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 22px 20px; font-size: 17px; line-height: 1.55; }
+.choices { display: grid; gap: 12px; }
+.choices.two { grid-template-columns: 1fr 1fr; }
+.choice { font: inherit; font-weight: 600; font-size: 16px; padding: 16px 18px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; text-align: center; transition: border-color 0.12s, background 0.12s; }
+.choices.stack .choice { text-align: left; }
+.choice:hover:not([disabled]) { border-color: var(--accent); background: var(--accent-soft); }
+.choice[disabled] { cursor: default; }
+.choice.picked { border-color: var(--fg); }
+.choice.isright { border-color: var(--good); background: var(--good-bg); }
+.choice small { display: block; font-weight: 400; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.feedback { border-radius: 16px; padding: 20px; display: grid; gap: 10px; }
+.feedback.right { background: var(--good-bg); }
+.feedback.wrong { background: var(--danger-bg); }
+.feedback h3 { font-size: 22px; font-weight: 700; }
+.feedback ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 15px; }
+.feedback .lesson { font-size: 15px; }
+.result { display: grid; gap: 20px; }
+.score { font-family: var(--font-display); font-size: clamp(60px, 12vw, 104px); font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: var(--accent); }
+.score small { font-size: 0.38em; color: var(--muted); font-weight: 600; letter-spacing: 0; }
+.review { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.review li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); font-size: 14.5px; }
+.review .mark { font-weight: 800; }
+.review .y { color: var(--good); }
+.review .n { color: var(--danger); }
+.review em { font-style: normal; color: var(--muted); display: block; }
+
+/* tap-the-flags quiz */
+.flagtext { font-size: 16px; line-height: 2; padding: 18px 16px; overflow-wrap: anywhere; }
+.seg { cursor: pointer; border-bottom: 2px dotted var(--muted); border-radius: 3px; padding: 1px 2px; }
+.seg:hover { background: var(--accent-soft); }
+.seg.sel { background: var(--gold-bg); border-bottom: 2px solid var(--gold); }
+.seg.hit { background: var(--good-bg); color: var(--good); border-bottom: 2px solid var(--good); font-weight: 600; }
+.seg.miss { background: var(--danger-bg); color: var(--danger); border-bottom: 2px dashed var(--danger); font-weight: 600; }
+.seg.wrong { text-decoration: line-through; background: var(--surface-2); color: var(--muted); border-bottom-color: transparent; }
+.seg.locked { cursor: default; }
+
+/* checklist */
+.checks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.checks div { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; gap: 6px; align-content: start; }
+.checks h3 { font-size: 19px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+.checks h3 i { font-style: normal; font-family: var(--font-mono); font-size: 12px; background: var(--accent); color: var(--accent-fg); border-radius: 6px; padding: 2px 7px; }
+.checks p { font-size: 14.5px; color: var(--muted); }
+.clicked { margin-top: 24px; background: var(--gold-bg); border-radius: 18px; padding: 24px; display: grid; gap: 8px; }
+.clicked h3 { font-size: 21px; font-weight: 700; }
+.clicked ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15px; }
+
+/* partner */
+.partner-card { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); background: var(--surface); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); }
+.partner-main { padding: clamp(24px, 4vw, 44px); display: grid; gap: 14px; align-content: start; }
+.partner-main h3 { font-size: clamp(26px, 4vw, 38px); font-weight: 800; }
+.partner-main p { color: var(--muted); }
+.badge { justify-self: start; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; background: var(--good-bg); color: var(--good); border-radius: 99px; padding: 5px 12px; font-weight: 500; }
+.partner-side { background: var(--accent); color: var(--accent-fg); padding: clamp(24px, 4vw, 44px); display: grid; gap: 14px; align-content: center; }
+.partner-side h4 { margin: 0; font-family: var(--font-display); font-size: 20px; }
+.partner-side ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; }
+
+/* team */
+.team { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.team li { border: 1px solid var(--line); border-radius: 18px; padding: 22px; background: var(--bg); display: grid; gap: 4px; align-content: start; }
+.team li.lead-role { border-color: var(--accent); }
+.team .avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 20px; margin-bottom: 8px; }
+.team b { font-weight: 700; font-size: 18px; font-family: var(--font-display); }
+.team span { font-size: 14.5px; color: var(--muted); }
+
+/* contact + footer */
+.contact-box { display: grid; gap: 16px; justify-items: start; }
+.copyrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 15px; overflow-wrap: anywhere; }
+footer { background: var(--device); color: #E8EFEA; padding-block: 36px; font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px; }
+footer b { font-family: var(--font-display); font-size: 18px; }
+footer span { color: #B8C7BE; }
+
+@media (max-width: 900px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .about-grid, .checks { grid-template-columns: minmax(0, 1fr); }
+  .qtabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .partner-card { grid-template-columns: minmax(0, 1fr); }
+  .stats .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+  .brand small { display: none; }
+  section { padding-block: 60px; }
+  .prog li { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .prog time { justify-self: start; }
+}
+@media (max-width: 520px) {
+  .choices.two { grid-template-columns: minmax(0, 1fr); }
+  .qtabs { grid-template-columns: minmax(0, 1fr); }
+  .site-head .wrap { flex-direction: column; align-items: stretch; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .qtab, .bar > div { transition: none; } }
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="CyberShield by Cyber4All home">
+      <svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M11 1 2 4.5v6.6c0 5.3 3.7 10.2 9 11.9 5.3-1.7 9-6.6 9-11.9V4.5L11 1Z" fill="var(--accent)"/><path d="m6.8 12 3 3 5.4-5.8" fill="none" stroke="var(--accent-fg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      CyberShield <small>by Cyber4All</small>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#programme">Programme</a></li>
+        <li><a href="#quiz">Quizzes</a></li>
+        <li><a href="#partner">Partner</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#contact" class="cta">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Cyber4All × GRA Takoradi Branch</p>
+        <h1>Spot the scam <em>before</em> you tap.</h1>
+        <p class="lead">CyberShield is a free cybersecurity awareness event by Cyber4All, run with the Ghana Revenue Authority, Takoradi Branch. Learn how phishing works, then test yourself with four interactive quizzes.</p>
+        <div class="facts">
+          <span>December 2026</span>
+          <span>With GRA Takoradi Branch</span>
+          <span>Free to attend</span>
+        </div>
+        <div class="actions">
+          <a class="btn" href="#quiz">Try the quizzes</a>
+          <a class="btn ghost" href="#programme">See the programme</a>
+        </div>
+      </div>
+      <aside class="phone" aria-label="Example scam text message">
+        <div class="phone-top"><span>Messages</span><span>09:42</span></div>
+        <p class="phone-from">Unknown number</p>
+        <div class="sms">Your TIN has been suspended. Update your details at <span class="f">bit.ly/tin-update-gh</span> today to avoid a <span class="f">GHS 2,000 penalty</span>.</div>
+        <div class="chips"><span>Shortened link</span><span>Threat of penalty</span><span>Unknown sender</span></div>
+        <p class="phone-q">Would you tap it?</p>
+      </aside>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat"><b>4</b><span>quizzes to play</span></div>
+      <div class="stat"><b>42</b><span>real-world style scenarios</span></div>
+      <div class="stat"><b>5 min</b><span>for a quick round</span></div>
+      <div class="stat"><b>0</b><span>sign-ups needed</span></div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Why this event</p>
+        <h2>Most attacks start with a message someone believed.</h2>
+        <p>Phishing works because it looks like everyday business: a tax notice, a bank alert, a request from the boss. CyberShield gives people a short, practical way to practise saying no.</p>
+      </div>
+      <div class="about-grid">
+        <article>
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18l-3-2-3 2-3-2-3 2-4-2V3Z"/><path d="M8 8h8M8 12h5"/></svg></div>
+          <h3>Taxpayers and tax staff</h3>
+          <p>Fake refund notices and TIN suspension texts borrow the name of revenue authorities. With GRA Takoradi Branch as our partner, tax-related scams get special attention in the quizzes.</p>
+        </article>
+        <article>
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
+          <h3>Businesses and SMEs</h3>
+          <p>Invoice fraud, boss impersonation and gift card requests cost companies real money. Teams learn the checks that stop a payment before it leaves.</p>
+        </article>
+        <article>
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.2 2.7 3 6 3s6-1.8 6-3v-4.5"/></svg></div>
+          <h3>Students and young professionals</h3>
+          <p>Fake job offers and scholarship messages target people starting out. We cover how to verify an offer and protect your Ghana Card and phone number.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="programme" class="tint">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Programme outline</p>
+        <h2>One session, five parts.</h2>
+        <p>Every part ends with something attendees can do on their own phone or at their own desk the same day.</p>
+      </div>
+      <ol class="prog" id="prog"></ol>
+      <p class="note">Times may be adjusted before the day.</p>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Phishing test</p>
+        <h2>Four ways to test yourself.</h2>
+        <p>Pick a quiz. Some messages are scams and some are genuine. After every answer you see exactly which details gave it away. Nothing you do here is sent anywhere, and your best scores stay on your own device.</p>
+      </div>
+      <div class="qtabs" id="qtabs" role="tablist" aria-label="Choose a quiz"></div>
+      <div class="quiz-shell" id="quiz-root" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="spot" class="tint">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Take it with you</p>
+        <h2>Six checks before you click.</h2>
+      </div>
+      <div class="checks">
+        <div><h3><i>1</i>Sender</h3><p>Read the full address, not the display name. Look for swapped letters like a zero in place of an o.</p></div>
+        <div><h3><i>2</i>Urgency</h3><p>"Within 24 hours" and "account closed" are pressure tools. Real organisations give you time.</p></div>
+        <div><h3><i>3</i>Link</h3><p>Hold or long-press to see where a link goes. Shortened links hide the destination, so type the official address yourself.</p></div>
+        <div><h3><i>4</i>The ask</h3><p>PINs, passwords and one-time codes are never requested by a genuine bank, telco or tax office.</p></div>
+        <div><h3><i>5</i>Too good</h3><p>Unexpected refunds, prizes and high-paying jobs with no interview should make you slow down.</p></div>
+        <div><h3><i>6</i>Channel</h3><p>If unsure, contact the organisation through a number or app you already trust, never the one in the message.</p></div>
+      </div>
+      <div class="clicked">
+        <h3>Already clicked or replied?</h3>
+        <ol>
+          <li>Do not enter anything further. Close the page.</li>
+          <li>Change the password for that account, and for any account that shares it.</li>
+          <li>If money or mobile money was involved, call your bank or telco straight away using their official number.</li>
+          <li>Tell your IT team or manager. Quick reporting limits the damage.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="partner">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Our partner</p>
+        <h2>Run together with the tax authority.</h2>
+      </div>
+      <div class="partner-card">
+        <div class="partner-main">
+          <span class="badge">Event partner</span>
+          <h3>Ghana Revenue Authority, Takoradi Branch</h3>
+          <p>The Takoradi branch of the Ghana Revenue Authority has accepted to partner with Cyber4All on CyberShield. Scams that use a tax authority’s name, such as fake refunds and TIN suspension texts, are a core part of the quizzes and the programme.</p>
+        </div>
+        <div class="partner-side">
+          <h4>What this means for you</h4>
+          <ul>
+            <li>Tax-themed scam examples you are likely to meet</li>
+            <li>A clear picture of how genuine contact differs from a scam</li>
+            <li>A reminder to check any tax message against the official website, gra.gov.gh, which you type yourself</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team" class="tint">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The organisers</p>
+        <h2>Cyber4All: two students, two defined roles.</h2>
+      </div>
+      <ul class="team" id="team-list"></ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Contact</p>
+        <h2>Questions about the event?</h2>
+        <p>Write to the Cyber4All team and we will get back to you.</p>
+      </div>
+      <div class="contact-box">
+        <div class="copyrow"><span id="email">[add group email]</span><button class="btn ghost" id="copy-email" type="button">Copy email</button></div>
+        <p>Follow the build-up and event day on LinkedIn: <span id="linkedin">[add group LinkedIn page]</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>CyberShield</b><br><span>by Cyber4All · CY381 Cybersecurity Lab Work 1</span></div>
+    <div><span>In partnership with the Ghana Revenue Authority, Takoradi Branch</span><br><span>Student-run awareness event, December 2026</span></div>
+  </div>
+</footer>
+
+<script>
+/* ---------- Edit these details ---------- */
+var CONFIG = {
+  email: "[add group email]",
+  linkedin: "[add group LinkedIn page]"
+};
+var PROGRAMME = [
+  ["09:00", "Welcome and opening", "Introductions, why phishing matters in Ghana, and what attendees will leave with."],
+  ["09:30", "How phishing targets businesses and taxpayers", "A walk through real scam patterns: refund notices, boss impersonation and fake invoices."],
+  ["10:30", "Live demo: spot the fake", "The audience plays the quizzes on this site and votes on each message together."],
+  ["11:15", "Protecting customer and taxpayer data", "Safe handling of personal data, reporting fraud and responding to an incident."],
+  ["12:15", "Workshop: passwords, MFA and mobile money", "Hands-on setup of a password manager, two-step login and safer mobile money habits."]
+];
+var TEAM = [
+  ["", "Group leader", "Outreach to companies, sponsorship, submissions and the presentation."],
+  ["", "Technical and media lead", "Website, phishing quizzes, photos, video and LinkedIn content."]
+];
+
+/* ---------- Quiz 1 data: phishing or legitimate ---------- */
+var BANK = [
+ { t:"sms", head:["From: +233 24 555 0142","Today 14:08"], title:"Mobile money reversal text",
+   body:'<div class="sms">MTN MoMo: You have received GHS 500.00 from KOFI A. <span class="f">Sent by mistake. Please reverse it to 055 555 0199 immediately</span> or I will lose my job. <span class="f">Reply urgently.</span></div>',
+   phish:true, flags:["Real transfer alerts come from the network’s official sender and show up in your balance. A personal number asking for a “reversal” is the giveaway.","Emotional pressure and urgency push you to act before checking.","Check your balance yourself with *170#. If no money arrived, there is nothing to send back."],
+   lesson:"Never send money back on the word of a text. Verify the balance through the official menu or app first." },
+ { t:"email", head:["From: GRA Refund Desk <refunds@gra-taxrefund-gh.com>","Subject: Tax refund of GHS 2,450 ready"], title:"Tax refund email",
+   body:'<p><span class="f">Dear Customer,</span></p><p>Our records show you are owed a refund of GHS 2,450. <span class="f">Claim it within 24 hours</span> or it will be forfeited.</p><p><span class="f">Confirm your Ghana Card number and bank PIN</span> to receive payment.</p><span class="fakebtn">Claim refund now</span>',
+   phish:true, flags:["The sender domain is a lookalike. The real authority’s site is gra.gov.gh.","“Dear Customer” and a 24-hour deadline are standard pressure tactics.","No tax office asks for your bank PIN. Ever."],
+   lesson:"Go to the official website or office yourself. Do not use links or numbers from a message you did not expect." },
+ { t:"email", head:["From: Ridge Savings Bank <statements@ridgesavings.example>","Subject: Your March e-statement is ready"], title:"Bank statement notice",
+   body:'<p>Hello Abena,</p><p>Your e-statement for the account ending <span class="ok">•• 4417</span> is ready. <span class="ok">Open the Ridge Savings app and choose Statements to view it.</span></p><p><span class="ok">We never ask for your PIN, password or one-time code by email or phone.</span></p><p>Thank you for banking with us.</p>',
+   phish:false, flags:["It uses your name and the last digits of your account.","There is no link and no urgency. It points you to the app you already have.","It states that the bank never asks for secrets by email."],
+   lesson:"Not every message is a trap. Genuine notices give you information and let you act through channels you already trust." },
+ { t:"web", url:"https://ecg-prepaid-pay.top/login", title:"Electricity payment page",
+   body:'<p><b>Pay your prepaid bill</b></p><div class="fakeform"><div class="fakefield">Meter number</div><div class="fakefield">Card number</div><div class="fakefield"><span class="f">CVV and card PIN</span></div></div><span class="fakebtn">Pay GHS 200</span>',
+   urlflag:true,
+   phish:true, flags:["The address ends in .top and is not the utility’s own domain (check the .com.gh address you normally use).","A payment page should never ask for your card PIN. CVV and PIN together is a red flag.","You reached it from a link. Type the official address or use the official app instead."],
+   lesson:"Before entering payment details, read the address bar from the first slash backwards: the domain is what counts." },
+ { t:"email", head:["From: Kwame Mensah <kwame.mensah.md@gmail.com>","Subject: Quick favour, confidential"], title:"Boss gift card request",
+   body:'<p>Are you at your desk? I am in a meeting and cannot talk.</p><p><span class="f">I need 3 Google Play gift cards worth GHS 5,000 each</span> for a client. Buy them now and <span class="f">send me the codes by reply. Keep this between us.</span></p><p>I will reimburse you today.</p><p>Kwame Mensah, Managing Director</p>',
+   phish:true, flags:["The boss’s name is used with a free personal email address, not the company domain.","Gift card codes are a classic cash-out method for fraudsters.","Secrecy and “I can’t talk” are there to stop you from checking."],
+   lesson:"Any payment request that skips the normal approval process gets a call to the person on a number you already have." },
+ { t:"sms", head:["From: RidgeSavings","Today 09:15"], title:"One-time code after login",
+   body:'<div class="sms"><span class="ok">Your verification code is 482913. It expires in 5 minutes.</span> <span class="ok">Do not share this code with anyone, including bank staff.</span></div><p style="font-size:14px;color:var(--muted)">Context: you have just tried to log in to your own banking app.</p>',
+   phish:false, flags:["You started this action yourself a moment ago.","It contains no link and asks you to do nothing except use it in the app.","It warns you not to share the code."],
+   lesson:"A code you requested is normal. A code you did not request means someone is trying to get in, and sharing it hands them the door." },
+ { t:"email", head:["From: Talent Partner (LinkedIn message)","Subject: Remote data entry role"], title:"Remote job message",
+   body:'<p>Hi! You have been shortlisted for a remote data entry role. <span class="f">$300 per day, no experience or interview needed.</span></p><p>To start tomorrow, <span class="f">send a photo of your passport and Ghana Card</span> and <span class="f">a GHS 150 registration fee</span> by mobile money.</p>',
+   phish:true, flags:["Very high pay with no interview or experience is unrealistic.","Real employers do not ask for ID photos before a contract exists.","Any fee to get hired is a sign of a scam."],
+   lesson:"Research the company, find the vacancy on its own website and never pay to get a job." },
+ { t:"email", head:["From: Dean of Studies <studies@university.example>","Subject: Reminder: CY381 Lab Work 1 submission"], title:"Coursework reminder",
+   body:'<p>Dear students,</p><p>This is a reminder that <span class="ok">Lab Work 1 submissions close on 1 January 2027 at 11:59 pm.</span> <span class="ok">Please submit through the VLE as usual.</span></p><p><span class="ok">This message contains no links.</span> Contact your lecturer with any questions.</p>',
+   phish:false, flags:["It matches information you already know and expects you to use the normal platform.","It has no link and asks for no login.","The sender domain matches the institution."],
+   lesson:"Calm, consistent messages that send you to a system you already use are usually safe. When in doubt, open the system yourself." },
+ { t:"sms", head:["From: GRA-INFO","Today 11:30"], title:"TIN suspension text",
+   body:'<div class="sms">Your TIN has been <span class="f">suspended</span>. Update your details at <span class="f">bit.ly/tin-update-gh</span> <span class="f">today to avoid a GHS 2,000 penalty.</span></div>',
+   phish:true, flags:["A shortened link hides where you will land.","A threat of suspension and a penalty creates panic.","Official updates are done on the authority’s own website, which you reach by typing the address."],
+   lesson:"Threat plus shortened link is the most common text-scam combination." },
+ { t:"email", head:["From: Microsoft Account Team <security@micros0ft-support.net>","Subject: Unusual sign-in activity"], title:"Account security alert",
+   body:'<p>We detected a sign-in to your account from Russia.</p><p><span class="f">Verify now or your account will be closed in 12 hours.</span></p><span class="fakebtn">Verify account</span><p style="font-size:14px;color:var(--muted)">Microsoft Account Team</p>',
+   phish:true, flags:["The sender domain uses a zero in place of the letter o and is not a Microsoft address.","The 12-hour deadline is invented pressure.","If you are worried, open your account settings directly and check recent activity there."],
+   lesson:"Letter swaps in a domain are easy to miss on a phone. Slow down and read the address letter by letter." },
+ { t:"sms", head:["From: +233 20 555 0188 (new number)","Today 07:52"], title:"New number from “Mum”",
+   body:'<div class="sms">Hi mum, this is my new number, my phone fell in water. <span class="f">Please send GHS 800 on momo to this number now,</span> I will explain later. <span class="f">Don’t call, the phone is bad.</span></div>',
+   phish:true, flags:["A new number plus a request for money is the standard family-impersonation script.","“Don’t call” blocks the one check that would expose it.","Contact the person on their old number, or ask another family member, before sending anything."],
+   lesson:"Verify a changed number by calling the old one or another relative. Real emergencies survive a two-minute check." },
+ { t:"sms", head:["From: Data Services","Today 12:20"], title:"Data bundle receipt",
+   body:'<div class="sms"><span class="ok">Your 5GB bundle purchase of GHS 20 was successful. Valid for 30 days.</span> <span class="ok">Check your balance from the bundle menu.</span></div><p style="font-size:14px;color:var(--muted)">Context: you bought a bundle a minute ago.</p>',
+   phish:false, flags:["It confirms something you just did.","It has no link and asks for nothing.","Balance checks point you back to the menu you already use."],
+   lesson:"Receipts for things you did are fine. The worry is receipts for things you did not do, with a link to “cancel”." },
+ { t:"email", head:["From: Accounts <accounts@ghana-supplies-ltd.co>","Subject: Invoice 4471, new bank details"], title:"Supplier invoice email",
+   body:'<p>Dear client,</p><p>Please find invoice 4471 attached. <span class="f">Our bank account has changed.</span> <span class="f">Pay to the new account below</span> before Friday to avoid a late fee.</p><p>Bank: Example Bank · Account: 0123 4567 890</p><p>Regards, Accounts team</p>',
+   phish:true, flags:["Sudden bank detail changes are the core of invoice fraud.","A near copy of a supplier’s domain is easy to miss, so compare it with earlier emails.","A late-fee deadline adds pressure to skip checking."],
+   lesson:"Confirm every change of bank details by phoning the supplier on a number you already have." },
+ { t:"sms", head:["From: NIA-GH","Today 16:05"], title:"Ghana Card deactivation text",
+   body:'<div class="sms">Your Ghana Card is <span class="f">due for deactivation</span>. Verify your details at <span class="f">nia-update-gh.xyz</span> <span class="f">within 24 hours.</span></div>',
+   phish:true, flags:["A threat of deactivation creates panic.","The link is not a .gov.gh address.","Identity services publish how to update details on their own websites, not through texted links."],
+   lesson:"Never enter identity details through a link in a text. Go to the official website or office yourself." },
+ { t:"email", head:["From: IT Service Desk <it@company.example>","Subject: Planned maintenance on Saturday night"], title:"IT maintenance notice",
+   body:'<p>Hello team,</p><p><span class="ok">The email system will be unavailable on Saturday from 10 pm to 2 am for planned maintenance.</span></p><p><span class="ok">No action is needed from you,</span> and <span class="ok">IT will never ask for your password</span> during or after this work.</p>',
+   phish:false, flags:["It informs and asks for nothing.","No links, no login, no deadline pressure.","It repeats that IT never asks for passwords."],
+   lesson:"A notice that only informs, and tells you what it will never ask, is the opposite of a phishing email." },
+ { t:"sms", head:["From: MoMo-Promo","Today 10:40"], title:"Mobile money prize text",
+   body:'<div class="sms"><span class="f">Congratulations! You won GHS 50,000</span> in the mobile money mega draw. To claim, <span class="f">pay a GHS 200 processing fee</span> to 050 555 0123. <span class="f">Offer ends today.</span></div>',
+   phish:true, flags:["You cannot win a draw you did not enter.","Real prizes never require you to pay first.","A same-day deadline pushes you to skip checks."],
+   lesson:"If you have to pay to receive money, it is a scam." },
+ { t:"email", head:["From: SharePoint <noreply@sharedocs-secure.net>","Subject: Salary review Q4.xlsx shared with you"], title:"Shared salary file",
+   body:'<p>A colleague shared a file with you.</p><p><span class="f">Salary review Q4.xlsx</span></p><span class="fakebtn">Open</span><p style="font-size:14px;color:var(--muted)"><span class="f">Sign in with your work email and password to view.</span> Sent via sharedocs-secure.net</p>',
+   phish:true, flags:["A tempting file name like “salary” is bait to make you curious.","The sending domain is generic, and neither your company’s nor the real service’s.","The page asks for your work password. Open shared files from the real app instead."],
+   lesson:"If you did not expect a shared file, ask the sender through another channel before signing in." },
+ { t:"email", head:["From: Support <no-reply@ridgesavings.example>","Subject: Password reset requested"], title:"Password reset email",
+   body:'<p>Hello Abena,</p><p><span class="ok">You asked to reset your password a minute ago.</span> Use the code in the app to continue. <span class="ok">If this was not you, ignore this message and your password stays the same.</span></p><p style="font-size:14px;color:var(--muted)">Context: you just tapped “Forgot password” yourself.</p>',
+   phish:false, flags:["You triggered it yourself.","It asks for nothing beyond what you started.","It tells you what to do if it was not you."],
+   lesson:"A reset email you did not ask for is the red flag. When unsure, open the site yourself." },
+ { t:"sms", head:["From: PostalGH","Today 13:12"], title:"Parcel customs text",
+   body:'<div class="sms">Your parcel is held at customs. <span class="f">Pay a GHS 35 clearance fee</span> at <span class="f">courier-clear-gh.top</span> <span class="f">or it will be returned.</span></div>',
+   phish:true, flags:["There is no tracking number or sender detail, and you may not be expecting a parcel.","The link is a .top domain unrelated to any courier.","A fee plus a return threat is a payment trap."],
+   lesson:"Track parcels on the courier’s own app or site, using the tracking number you were given at purchase." },
+ { t:"email", head:["From: Mail Admin <admin@mail-helpdesk.info>","Subject: Mailbox 98% full"], title:"Mailbox full warning",
+   body:'<p>Your mailbox is <span class="f">98% full</span>. <span class="f">Click below to increase your storage or incoming email will be deleted.</span></p><span class="fakebtn">Increase storage</span>',
+   phish:true, flags:["Storage warnings are a common lure.","The sender is a generic .info domain, not your company’s IT.","Real admins do not threaten to delete mail unless you click a link."],
+   lesson:"Check your real storage in your mail settings, not through a link in an email." }
+];
+
+/* ---------- Quiz 2 data: tap the red flags ---------- */
+function G(t, why) { return { t: t, f: true, why: why }; }
+function D(t) { return { t: t, f: false }; }
+var FLAGS = [
+ { title:"Tax refund email", head:"Email", segs:[
+   "From: GRA Refund Desk <", G("refunds@gra-taxrefund-gh.com","The domain is a lookalike. The real authority’s site is gra.gov.gh."), ">\nSubject: ", G("URGENT:","Capital-letter urgency is a pressure tactic."), " Your tax refund is ready\n\n",
+   G("Dear Customer,","A genuine notice from an authority that holds your records uses your name."), "\n\nOur records show you are owed ", D("GHS 2,450"), ". ",
+   G("Claim it within 24 hours or it will be forfeited.","Short deadlines stop you from checking."), " ", D("Click the button below to continue."), "\n\nTo receive payment, ",
+   G("reply with your bank PIN and Ghana Card number.","No tax office asks for your PIN. Ever.") ] },
+ { title:"Bank alert text", head:"SMS", segs:[
+   "Bank alert: ", D("Unusual login detected on your account."), " ", G("Confirm your details within 1 hour","A one-hour deadline is invented pressure."), " at ",
+   G("http://secure-bank-gh.xyz","It is not your bank’s own domain, and plain http has no padlock."), " or ", G("your card will be blocked.","Threats of blocking or closing an account are a standard scare tactic."), " ",
+   G("Do not call the bank.","A genuine bank never tells you not to contact it.") ] },
+ { title:"Job offer email", head:"Email", segs:[
+   "From: HR Manager <", G("hr.megacorp.gh@outlook.com","A company recruiter writing from a free email address is a warning sign."), ">\nSubject: ", D("Job offer: Finance Officer"), "\n\nDear applicant,\n\n",
+   G("Congratulations! You are hired without an interview.","Real offers follow an application and an interview."), " ", D("The monthly salary is GHS 12,000."), " To confirm your place, ",
+   G("pay a GHS 300 training fee","Never pay to get a job."), " and ", G("send scans of your Ghana Card and passport.","Genuine employers ask for ID only after a signed contract.") ] },
+ { title:"Boss on WhatsApp", head:"WhatsApp", segs:[
+   D("Hi, it’s Mr. Boateng."), " ", G("This is my new number, please delete the old one.","A sudden number change from someone senior is a common impersonation opener."), " I’m in a meeting. Please buy ",
+   G("GHS 3,000 worth of airtime vouchers","Vouchers and gift cards are hard to trace, so fraudsters love them."), " and ", G("send me the codes here.","Sending the codes is how the money leaves your hands."), " ",
+   G("Don’t call, I can’t talk.","It stops you from verifying by phone."), " I will refund you tonight." ] }
+];
+
+/* ---------- Quiz 3 data: check the link ---------- */
+var LINKS = [
+ { url:"https://www.gra.gov.gh", safe:true, title:"gra.gov.gh", flags:["It ends in .gov.gh, the government domain, with nothing added before or after the main name."] },
+ { url:"https://gra-taxrefund-gh.com/claim", safe:false, title:"gra-taxrefund-gh.com", flags:["It is not a government domain. Anyone can register a name that contains “gra”."] },
+ { url:"https://gra.gov.gh.refund-portal.com/login", safe:false, title:"gra.gov.gh.refund-portal.com", flags:["Read the domain from the right. The real domain is refund-portal.com, and “gra.gov.gh” is just a label placed in front to fool you."] },
+ { url:"https://www.mtn.com.gh", safe:true, title:"mtn.com.gh", flags:["It is the company’s own .com.gh domain with a normal address and no extra words."] },
+ { url:"https://mtn-momo-reversal.top", safe:false, title:"mtn-momo-reversal.top", flags:["The name sounds official, but .top and the extra words show it is not the company’s domain."] },
+ { url:"https://bit.ly/3xRefund", safe:false, title:"bit.ly/3xRefund", flags:["A shortened link hides the real destination. Do not trust one you did not expect, and ask for the full address."] },
+ { url:"https://www.ecg.com.gh", safe:true, title:"ecg.com.gh", flags:["It is a clean .com.gh domain of the kind utilities use."] },
+ { url:"https://login.microsoftonline.com", safe:true, title:"login.microsoftonline.com", flags:["It looks odd, but the domain is microsoftonline.com, which is Microsoft’s real sign-in domain. Check the part just before the first single slash."] },
+ { url:"https://micr0soft-login.net/verify", safe:false, title:"micr0soft-login.net", flags:["The zero in place of the letter o gives it away, and .net with “login” is not a Microsoft domain."] },
+ { url:"https://accounts.google.com", safe:true, title:"accounts.google.com", flags:["The domain is google.com, and “accounts” is a normal subdomain in front of it."] },
+ { url:"http://secure-gcb-login.xyz", safe:false, title:"secure-gcb-login.xyz", flags:["Banks use their own domains, not .xyz. The address also starts with http, so there is no padlock."] },
+ { url:"https://www.ssnit.org.gh", safe:true, title:"ssnit.org.gh", flags:["It is a straightforward .org.gh domain with the organisation’s own name and nothing else attached."] }
+];
+
+/* ---------- Quiz 4 data: what would you do ---------- */
+var ACTIONS = [
+ { title:"Bank fraud call", text:"A caller says they are from your bank’s fraud team. They ask you to read out the code you have just received by SMS.",
+   opts:[["Read the code so they can stop the fraud",false,"That code is the key to your account. Reading it out lets them in."],["Hang up and call the number on your bank card or official app",true,""],["Ask them to confirm your account number first",false,"Scammers often already hold your details, so a correct answer proves nothing."]],
+   flags:["Genuine banks never ask for one-time codes.","Caller ID can be faked, so the number on your screen is not proof."], lesson:"End the call, then call back on a number you trust." },
+ { title:"New number from the boss", text:"A WhatsApp message from an unknown number says it is your manager’s new number and asks you to buy airtime for a client.",
+   opts:[["Buy the airtime now, the boss is busy",false,"This is the exact outcome the scammer wants."],["Call your manager on the number you already have",true,""],["Reply asking which client it is",false,"Replying keeps you talking to the scammer, who will have an answer ready."]],
+   flags:["A sudden number change plus a payment request is the standard impersonation script.","Checking through a second, trusted channel takes a minute."], lesson:"Verify money requests on a number you already have." },
+ { title:"USB in the car park", text:"You find a USB stick labelled “Salaries 2026” in the office car park.",
+   opts:[["Plug it into your computer to find the owner",false,"Malicious USB devices can install malware the moment they are connected."],["Hand it to IT without plugging it in",true,""],["Plug it into an old personal laptop instead",false,"It can still steal or damage what is on that laptop and anything it connects to."]],
+   flags:["Attackers leave tempting drives where staff will find them.","IT can examine unknown devices safely."], lesson:"Never plug in a device you cannot trace to its owner." },
+ { title:"Virus pop-up", text:"While browsing, a full-screen pop-up says your phone has a virus and gives a number to call.",
+   opts:[["Call the number for help",false,"The number leads to the scammer, who will ask for payment or remote access."],["Close the tab and, if worried, run your phone’s own security scan",true,""],["Install the recommended cleaning app",false,"The “cleaner” is the malware."]],
+   flags:["Websites cannot scan your phone for viruses.","Fear and a phone number are the whole trick."], lesson:"Close the page. Do not call or install anything it offers." },
+ { title:"Helpful stranger at the ATM", text:"A stranger at the ATM offers to help and asks for your PIN to speed things up.",
+   opts:[["Give the PIN, it is quicker",false,"Anyone who knows your PIN and holds your card can empty your account."],["Decline, cancel the transaction and ask bank staff or use another ATM",true,""],["Enter the PIN yourself but let them watch",false,"They can memorise it, and card swaps are common."]],
+   flags:["Your PIN is for you alone.","Genuine helpers never need it."], lesson:"Never share your PIN, even with someone who seems to be helping." },
+ { title:"Unexpected shared document", text:"A colleague’s email asks you to sign in to view a shared document you were not expecting.",
+   opts:[["Sign in to see what it is",false,"If the page is fake, you have just handed over your password."],["Message your colleague on another channel to check they sent it",true,""],["Forward it to the team so everyone sees it",false,"You would spread the trap to more people."]],
+   flags:["Accounts of real colleagues are often hijacked to send phishing.","A short check on another channel settles it."], lesson:"Confirm unexpected requests with the sender on a different channel." }
+];
+
+/* ---------- Helpers ---------- */
+function shuffle(a) { a = a.slice(); for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+var store = {
+  get: function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+  set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+function rate(n, total) {
+  var r = n / total;
+  if (r >= 0.9) return ["Phish-proof", "You caught almost everything. Share this site with someone who needs it."];
+  if (r >= 0.7) return ["Sharp eye", "A few close calls. Review the ones you missed below and you will be hard to fool."];
+  if (r >= 0.5) return ["Getting there", "You spot the obvious scams. The subtle ones need more practice."];
+  return ["Time to practise", "Scammers count on this. Read the takeaways below, then try again."];
+}
+function meter(label, i, n, score) {
+  return '<div class="quiz-top"><div class="quiz-meta"><span>' + label + ' ' + (i + 1) + ' of ' + n + '</span><span>Score: ' + score + '</span></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + i + '"><div style="width:' + Math.round(i / n * 100) + '%"></div></div></div>';
+}
+var root = document.getElementById("quiz-root");
+
+/* ---------- Static sections ---------- */
+(function () {
+  document.getElementById("prog").innerHTML = PROGRAMME.map(function (p) {
+    return '<li><time>' + p[0] + '</time><div><h3>' + p[1] + '</h3><p>' + p[2] + '</p></div></li>';
+  }).join("");
+  document.getElementById("team-list").innerHTML = TEAM.map(function (m, i) {
+    var initial = (m[0] || m[1]).charAt(0).toUpperCase();
+    return '<li' + (i === 0 ? ' class="lead-role"' : '') + '><div class="avatar" aria-hidden="true">' + initial + '</div>' + (m[0] ? '<b>' + m[0] + '</b><span style="color:var(--accent);font-weight:600">' + m[1] + '</span>' : '<b>' + m[1] + '</b>') + '<span>' + m[2] + '</span></li>';
+  }).join("");
+  document.getElementById("email").textContent = CONFIG.email;
+  document.getElementById("linkedin").textContent = CONFIG.linkedin;
+  var cp = document.getElementById("copy-email");
+  cp.addEventListener("click", function () {
+    var done = function () { cp.textContent = "Copied"; setTimeout(function () { cp.textContent = "Copy email"; }, 1800); };
+    var sel = function () { var r = document.createRange(); r.selectNodeContents(document.getElementById("email")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+    try { navigator.clipboard.writeText(CONFIG.email).then(done, sel); } catch (e) { sel(); }
+  });
+})();
+
+/* ---------- Shared result screen ---------- */
+function showResult(cfg, n, total, review, retry) {
+  var r = rate(n, total);
+  var best = store.get("cs_best_" + cfg.id);
+  if (!best || n / total > best.n / best.total) store.set("cs_best_" + cfg.id, { n: n, total: total });
+  refreshTiles();
+  var html = '<div class="result"><p class="eyebrow">Your result · ' + cfg.name + '</p><div class="score">' + n + '<small> / ' + total + '</small></div><h3 style="font-size:30px;font-weight:800">' + r[0] + '</h3><p style="color:var(--muted);max-width:56ch">' + r[1] + '</p>';
+  html += '<ul class="review">' + review.map(function (x) {
+    return '<li><span class="mark ' + (x.ok ? 'y' : 'n') + '">' + (x.ok ? '\u2713' : '\u2717') + '</span><span><b>' + x.title + '</b>' + (x.note ? '<em>' + x.note + '</em>' : '') + '</span></li>';
+  }).join("") + '</ul>';
+  html += '<div class="actions" style="margin-top:0"><button class="btn" id="again" type="button">Play again</button><button class="btn ghost" id="share" type="button">Copy my score</button></div></div>';
+  root.innerHTML = html;
+  document.getElementById("again").addEventListener("click", function () { retry(); root.scrollIntoView({ block: "start" }); });
+  var sh = document.getElementById("share");
+  sh.addEventListener("click", function () {
+    var txt = "I scored " + n + "/" + total + " on the CyberShield \u201c" + cfg.name + "\u201d quiz by Cyber4All. Can you beat me?";
+    var done = function () { sh.textContent = "Copied"; };
+    try { navigator.clipboard.writeText(txt).then(done, function () { sh.textContent = txt; }); } catch (e) { sh.textContent = txt; }
+  });
+  root.scrollIntoView({ block: "start" });
+}
+
+/* ---------- Choice-quiz engine (quizzes 1, 3 and 4) ---------- */
+function runChoice(cfg) {
+  var items = cfg.getItems(), i = 0, ans = [];
+  function score() { var n = 0; ans.forEach(function (a) { if (a && a.correct) n++; }); return n; }
+  function draw(answered) {
+    var q = items[i], opts = cfg.opts(q), a = ans[i];
+    var h = meter(cfg.unit, i, items.length, score()) + '<p class="prompt">' + cfg.prompt + '</p>' + cfg.view(q);
+    h += '<div class="choices ' + (opts.length === 2 ? 'two' : 'stack') + '">' + opts.map(function (o, k) {
+      var cls = 'choice' + (answered && a.idx === k ? ' picked' : '') + (answered && o.correct ? ' isright' : '');
+      return '<button class="' + cls + '" data-k="' + k + '" type="button"' + (answered ? ' disabled' : '') + '>' + o.label + (o.sub ? '<small>' + o.sub + '</small>' : '') + '</button>';
+    }).join("") + '</div>';
+    if (answered) {
+      var right = a.correct, picked = opts[a.idx];
+      h += '<div class="feedback ' + (right ? 'right' : 'wrong') + '" id="fb" tabindex="-1"><h3>' + (right ? 'Correct. ' : 'Not quite. ') + cfg.verdict(q) + '</h3>' +
+        (!right && picked.note ? '<p class="lesson">' + picked.note + '</p>' : '') +
+        '<p style="font-size:14px;font-weight:600">' + cfg.listTitle(q) + '</p><ul>' + q.flags.map(function (f) { return '<li>' + f + '</li>'; }).join("") + '</ul>' +
+        (q.lesson ? '<p class="lesson"><b>Takeaway:</b> ' + q.lesson + '</p>' : '') +
+        '<div><button class="btn" id="next" type="button">' + (i === items.length - 1 ? 'See my score' : 'Next') + '</button></div></div>';
+    }
+    root.innerHTML = h;
+    if (answered) {
+      var msg = document.getElementById("msg");
+      if (msg) {
+        msg.classList.add("revealed");
+        if (q.urlflag) { var ub = msg.querySelector(".urlbar"); ub.innerHTML = ub.innerHTML.replace(esc(q.url), '<span style="background:var(--danger-bg);color:var(--danger);font-weight:600;border-radius:4px;padding:0 2px">' + esc(q.url) + '</span>'); }
+      }
+      document.getElementById("next").focus();
+    }
+    root.querySelectorAll(".choice").forEach(function (b) {
+      b.addEventListener("click", function () { var k = +b.getAttribute("data-k"); ans[i] = { idx: k, correct: opts[k].correct }; draw(true); });
+    });
+    var nx = document.getElementById("next");
+    if (nx) nx.addEventListener("click", function () { i++; if (i >= items.length) finish(); else draw(false); });
+  }
+  function finish() {
+    showResult(cfg, score(), items.length, items.map(function (q, k) { return { ok: ans[k].correct, title: q.title, note: cfg.reviewNote(q) }; }), function () { runChoice(cfg); });
+  }
+  draw(false);
+}
+
+/* ---------- Quiz 1: phish or legit ---------- */
+function messageHTML(q) {
+  if (q.t === "web") {
+    return '<div class="msg" id="msg"><div class="urlbar"><svg class="lock" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1Zm2 0h6V8a3 3 0 0 0-6 0v2Z" fill="currentColor"/></svg>' + esc(q.url) + '</div><div class="msg-body">' + q.body + '</div></div>';
+  }
+  var cls = q.t === "sms" ? "msg sms-type" : "msg";
+  var head = q.head.map(function (h, k) { var parts = h.split(": "); return parts.length > 1 && k < 2 && q.t === "email" ? '<div><b>' + esc(parts[0]) + ':</b> ' + esc(parts.slice(1).join(": ")) + '</div>' : '<div>' + esc(h) + '</div>'; }).join("");
+  return '<div class="' + cls + '" id="msg"><div class="msg-head">' + head + '</div><div class="msg-body">' + q.body + '</div></div>';
+}
+function startPhish() {
+  runChoice({
+    id: "phish", name: "Phish or legit?", unit: "Message",
+    getItems: function () {
+      var p = shuffle(BANK.filter(function (x) { return x.phish; })).slice(0, 6);
+      var l = shuffle(BANK.filter(function (x) { return !x.phish; })).slice(0, 4);
+      return shuffle(p.concat(l));
+    },
+    prompt: "Is this message phishing or legitimate?",
+    view: messageHTML,
+    opts: function (q) { return [{ label: "Phishing", sub: "Looks like a scam", correct: q.phish }, { label: "Legitimate", sub: "Looks genuine", correct: !q.phish }]; },
+    verdict: function (q) { return "This one is " + (q.phish ? "phishing." : "legitimate."); },
+    listTitle: function (q) { return q.phish ? "What gave it away" : "Why it is safe"; },
+    reviewNote: function (q) { return (q.phish ? "Phishing. " : "Legitimate. ") + q.lesson; }
+  });
+}
+
+/* ---------- Quiz 3: check the link ---------- */
+function startLinks() {
+  runChoice({
+    id: "links", name: "Check the link", unit: "Link",
+    getItems: function () { return shuffle(LINKS); },
+    prompt: "Would you trust this address?",
+    view: function (q) { return '<div class="urlbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.700l1-1"/></svg><span>' + esc(q.url) + '</span></div>'; },
+    opts: function (q) { return [{ label: "Trust it", sub: "Looks like the real thing", correct: q.safe }, { label: "Don\u2019t trust it", sub: "Looks fake or risky", correct: !q.safe }]; },
+    verdict: function (q) { return q.safe ? "This address is genuine." : "This address is not safe."; },
+    listTitle: function (q) { return q.safe ? "Why it passes" : "What gives it away"; },
+    reviewNote: function (q) { return (q.safe ? "Genuine. " : "Fake. ") + q.flags[0]; }
+  });
+}
+
+/* ---------- Quiz 4: what would you do ---------- */
+function startActions() {
+  runChoice({
+    id: "action", name: "What would you do?", unit: "Scenario",
+    getItems: function () {
+      return shuffle(ACTIONS).map(function (a) {
+        return { title: a.title, text: a.text, flags: a.flags, lesson: a.lesson, opts: shuffle(a.opts.map(function (o) { return { label: o[0], correct: o[1], note: o[2] }; })) };
+      });
+    },
+    prompt: "What is the best thing to do?",
+    view: function (q) { return '<div class="scene">' + esc(q.text) + '</div>'; },
+    opts: function (q) { return q.opts; },
+    verdict: function (q) { var c = q.opts.filter(function (o) { return o.correct; })[0]; return "Best choice: " + c.label.charAt(0).toLowerCase() + c.label.slice(1) + "."; },
+    listTitle: function () { return "Why it matters"; },
+    reviewNote: function (q) { return q.lesson; }
+  });
+}
+
+/* ---------- Quiz 2: tap the red flags ---------- */
+function startFlags() {
+  var cfg = { id: "flags", name: "Spot the red flags" };
+  var i = 0, sel = {}, checked = false, tot = { found: 0, flags: 0, wrong: 0 }, rows = [];
+  function render() {
+    var r = FLAGS[i], k = 0;
+    var flagsN = r.segs.filter(function (s) { return s.f; }).length;
+    var body = r.segs.map(function (s) {
+      if (typeof s === "string") return esc(s).replace(/\n/g, "<br>");
+      var key = k++;
+      var cls = "seg";
+      if (checked) {
+        cls += " locked " + (sel[key] ? (s.f ? "hit" : "wrong") : (s.f ? "miss" : ""));
+      } else if (sel[key]) cls += " sel";
+      return '<span class="' + cls + '" role="button" tabindex="0" aria-pressed="' + (!!sel[key]) + '" data-k="' + key + '">' + esc(s.t) + '</span>';
+    }).join("");
+    var h = meter("Message", i, FLAGS.length, tot.found) + '<p class="prompt">Tap every part that looks suspicious.</p><p class="hint">There are ' + flagsN + ' red flags in this ' + r.head.toLowerCase() + '. Tapping a harmless part counts as a wrong tap.</p>';
+    h += '<div class="msg"><div class="msg-head">' + esc(r.head) + ' · ' + esc(r.title) + '</div><div class="flagtext">' + body + '</div></div>';
+    if (!checked) {
+      h += '<div><button class="btn" id="check" type="button">Check my answers</button></div>';
+    } else {
+      var found = 0, wrong = 0, kk = 0, notes = [];
+      r.segs.forEach(function (s) { if (typeof s === "string") return; var key = kk++; if (sel[key] && s.f) found++; if (sel[key] && !s.f) wrong++; if (s.f) notes.push('<li><b>' + esc(s.t) + '</b> ' + (sel[key] ? '\u2713 ' : '(missed) ') + esc(s.why) + '</li>'); });
+      h += '<div class="feedback ' + (found === flagsN && !wrong ? 'right' : 'wrong') + '" id="fb" tabindex="-1"><h3>You found ' + found + ' of ' + flagsN + (wrong ? ', with ' + wrong + ' wrong tap' + (wrong > 1 ? 's' : '') : '') + '.</h3><ul>' + notes.join("") + '</ul>' +
+        '<div><button class="btn" id="next" type="button">' + (i === FLAGS.length - 1 ? 'See my score' : 'Next message') + '</button></div></div>';
+    }
+    root.innerHTML = h;
+    if (checked) document.getElementById("next").focus();
+    var c = document.getElementById("check");
+    if (c) c.addEventListener("click", function () {
+      var found = 0, wrong = 0, kk = 0;
+      r.segs.forEach(function (s) { if (typeof s === "string") return; var key = kk++; if (sel[key] && s.f) found++; if (sel[key] && !s.f) wrong++; });
+      tot.found += found; tot.flags += flagsN; tot.wrong += wrong;
+      rows.push({ ok: found === flagsN && !wrong, title: r.title, note: "Found " + found + " of " + flagsN + (wrong ? ", " + wrong + " wrong tap" + (wrong > 1 ? "s" : "") : "") + "." });
+      checked = true; render();
+    });
+    var nx = document.getElementById("next");
+    if (nx) nx.addEventListener("click", function () {
+      i++; sel = {}; checked = false;
+      if (i >= FLAGS.length) {
+        var net = Math.max(0, tot.found - tot.wrong);
+        showResult(cfg, net, tot.flags, rows, startFlags);
+      } else render();
+    });
+  }
+  root.onclick = function (e) {
+    var t = e.target.closest ? e.target.closest(".seg") : null;
+    if (!t || checked) return;
+    var key = t.getAttribute("data-k"); sel[key] = !sel[key];
+    t.classList.toggle("sel", !!sel[key]); t.setAttribute("aria-pressed", String(!!sel[key]));
+  };
+  root.onkeydown = function (e) {
+    if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("seg")) { e.preventDefault(); e.target.click(); }
+  };
+  render();
+}
+
+/* ---------- Quiz picker ---------- */
+var ICONS = {
+  phish: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  flags: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></svg>',
+  links: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg>',
+  action: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H11l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.6.300-1 .8-1 1.500"/></svg>'
+};
+var QUIZZES = [
+  { id: "phish", title: "Phish or legit?", desc: "Emails, texts and web pages. Decide, then see the clues.", count: "10 per round, 20 in the pool", start: startPhish },
+  { id: "flags", title: "Spot the red flags", desc: "Tap the suspicious parts of a scam message.", count: "4 messages", start: startFlags },
+  { id: "links", title: "Check the link", desc: "Real website or lookalike? Judge the address.", count: "12 links", start: startLinks },
+  { id: "action", title: "What would you do?", desc: "Calls, chats and real-life situations.", count: "6 scenarios", start: startActions }
+];
+var current = "phish";
+function refreshTiles() {
+  document.getElementById("qtabs").innerHTML = QUIZZES.map(function (q) {
+    var b = store.get("cs_best_" + q.id);
+    return '<button class="qtab" role="tab" type="button" data-id="' + q.id + '" aria-selected="' + (q.id === current) + '"><span class="ico">' + ICONS[q.id] + '</span><b>' + q.title + '</b><span>' + q.desc + '</span><small>' + q.count + (b ? ' · Best ' + b.n + '/' + b.total : '') + '</small></button>';
+  }).join("");
+}
+document.getElementById("qtabs").addEventListener("click", function (e) {
+  var t = e.target.closest ? e.target.closest(".qtab") : null;
+  if (!t) return;
+  current = t.getAttribute("data-id");
+  root.onclick = null; root.onkeydown = null;
+  refreshTiles();
+  QUIZZES.filter(function (q) { return q.id === current; })[0].start();
+  root.scrollIntoView({ block: "start", behavior: "smooth" });
+});
+refreshTiles();
+startPhish();
+</script>
+</body>
+</html>
