@@ -228,6 +228,9 @@ nav a.cta:hover { filter: brightness(1.08); }
 .team b { font-weight: 700; font-size: 18px; font-family: var(--font-display); }
 .team span { font-size: 14.5px; color: var(--muted); }
 
+.team a.li { justify-self: start; margin-top: 10px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--accent); border: 1.5px solid var(--accent); border-radius: 10px; padding: 7px 14px; }
+.team a.li:hover { background: var(--accent-soft); }
+
 /* contact + footer */
 .contact-box { display: grid; gap: 16px; justify-items: start; }
 .copyrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 15px; overflow-wrap: anywhere; }
@@ -433,8 +436,8 @@ footer span { color: #B8C7BE; }
         <p>Write to the Cyber4All team and we will get back to you.</p>
       </div>
       <div class="contact-box">
-        <div class="copyrow"><span id="email">[add group email]</span><button class="btn ghost" id="copy-email" type="button">Copy email</button></div>
-        <p>Follow the build-up and event day on LinkedIn: <span id="linkedin">[add group LinkedIn page]</span></p>
+        <div class="copyrow"><span id="email">cyber4all@gmail.com</span><button class="btn ghost" id="copy-email" type="button">Copy email</button></div>
+        <p>Follow the build-up and event day on LinkedIn. Each member posts their own behind-the-scenes updates, with profile links in the <a href="#team">team section</a>.</p>
       </div>
     </div>
   </section>
@@ -450,8 +453,7 @@ footer span { color: #B8C7BE; }
 <script>
 /* ---------- Edit these details ---------- */
 var CONFIG = {
-  email: "[add group email]",
-  linkedin: "[add group LinkedIn page]"
+  email: "cyber4all@gmail.com"
 };
 var PROGRAMME = [
   ["09:00", "Welcome and opening", "Introductions, why phishing matters in Ghana, and what attendees will leave with."],
@@ -461,8 +463,8 @@ var PROGRAMME = [
   ["12:15", "Workshop: passwords, MFA and mobile money", "Hands-on setup of a password manager, two-step login and safer mobile money habits."]
 ];
 var TEAM = [
-  ["", "Group leader", "Outreach to companies, sponsorship, submissions and the presentation."],
-  ["", "Technical and media lead", "Website, phishing quizzes, photos, video and LinkedIn content."]
+  ["Appiah Bismark", "Group leader", "Outreach to companies, sponsorship, submissions and the presentation.", "https://www.linkedin.com/in/appiahbismark/"],
+  ["Ocran Andrews", "Technical and media lead", "Website, phishing quizzes, photos, video and LinkedIn content.", ""]
 ];
 
 /* ---------- Quiz 1 data: phishing or legitimate ---------- */
@@ -637,10 +639,9 @@ var root = document.getElementById("quiz-root");
   }).join("");
   document.getElementById("team-list").innerHTML = TEAM.map(function (m, i) {
     var initial = (m[0] || m[1]).charAt(0).toUpperCase();
-    return '<li' + (i === 0 ? ' class="lead-role"' : '') + '><div class="avatar" aria-hidden="true">' + initial + '</div>' + (m[0] ? '<b>' + m[0] + '</b><span style="color:var(--accent);font-weight:600">' + m[1] + '</span>' : '<b>' + m[1] + '</b>') + '<span>' + m[2] + '</span></li>';
+    return '<li' + (i === 0 ? ' class="lead-role"' : '') + '><div class="avatar" aria-hidden="true">' + initial + '</div>' + (m[0] ? '<b>' + m[0] + '</b><span style="color:var(--accent);font-weight:600">' + m[1] + '</span>' : '<b>' + m[1] + '</b>') + '<span>' + m[2] + '</span>' + (m[3] ? '<a class="li" href="' + esc(m[3]) + '" target="_blank" rel="noopener">View LinkedIn profile</a>' : '') + '</li>';
   }).join("");
   document.getElementById("email").textContent = CONFIG.email;
-  document.getElementById("linkedin").textContent = CONFIG.linkedin;
   var cp = document.getElementById("copy-email");
   cp.addEventListener("click", function () {
     var done = function () { cp.textContent = "Copied"; setTimeout(function () { cp.textContent = "Copy email"; }, 1800); };
